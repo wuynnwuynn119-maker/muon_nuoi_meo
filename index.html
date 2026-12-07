@@ -1817,13 +1817,21 @@ import { getFirestore, doc, setDoc, deleteDoc, getDocs, onSnapshot, collection }
     showToast('✨ Đã reset vĩnh viễn toàn bộ dữ liệu người chơi!');
   }
 
+  const DEFAULT_FIREBASE_CONFIG = {
+    apiKey: "AIzaSyAymowLmKLx0GYvmuZobXtVH8Os0ymf1ng",
+    authDomain: "hachimee.firebaseapp.com",
+    projectId: "hachimee",
+    storageBucket: "hachimee.firebasestorage.app",
+    messagingSenderId: "229955030728",
+    appId: "1:229955030728:web:d54f24383d382ebb611ffd",
+    measurementId: "G-132W1X2Z4P"
+  };
+
   async function initFirebase() {
     try {
-      if (typeof __firebase_config === 'undefined') {
-        $('netStatus').textContent = '🟡 Chế độ nội bộ (chưa cấu hình đám mây)';
-        return;
-      }
-      const firebaseConfig = JSON.parse(__firebase_config);
+      const firebaseConfig = (typeof __firebase_config !== 'undefined' && __firebase_config)
+        ? JSON.parse(__firebase_config)
+        : DEFAULT_FIREBASE_CONFIG;
       const app = initializeApp(firebaseConfig);
       auth = getAuth(app);
       db = getFirestore(app);
