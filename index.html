@@ -226,11 +226,17 @@
     font: inherit;
     font-weight: 800;
     font-size: 17px;
-    width: 165px;
+    width: 175px;
     border: none;
     outline: none;
     color: var(--ink);
     background: transparent;
+  }
+  input#name::placeholder {
+    color: #c2b2cc;
+    font-weight: 700;
+    font-size: 14.5px;
+    opacity: 0.85;
   }
   .avatar-picker {
     display: flex;
@@ -372,12 +378,27 @@
     border: 2px solid #ff8fb8;
   }
   .row-sub { font-size: 11.5px; font-weight: 700; color: #8a6ca0; }
+  .btn-kick {
+    font: inherit;
+    font-weight: 800;
+    font-size: 12px;
+    border: 2px solid #8c6b5c;
+    border-radius: 10px;
+    padding: 3px 9px;
+    background: #ff9aa8;
+    color: #611523;
+    cursor: pointer;
+    box-shadow: 0 2px 0 #d95d70;
+    margin-left: 6px;
+    flex-shrink: 0;
+  }
+  .btn-kick:active { transform: translateY(1px); box-shadow: 0 1px 0 #d95d70; }
 
   /* Host Dashboard Layout */
   .host-grid {
     display: grid;
-    grid-template-columns: 200px 1fr;
-    gap: 14px;
+    grid-template-columns: 1fr;
+    gap: 12px;
     align-items: center;
     background: #fff;
     border: 3px solid #ffd0e1;
@@ -385,23 +406,49 @@
     padding: 12px;
     margin: 10px 0;
   }
-  @media (max-width: 580px) {
-    .host-grid { grid-template-columns: 1fr; }
+  .btn-mini {
+    font: inherit;
+    font-weight: 800;
+    font-size: 11.5px;
+    border: 2px solid #8c6b5c;
+    border-radius: 9px;
+    padding: 2px 7px;
+    background: #fff0c9;
+    color: #5a3e6b;
+    cursor: pointer;
+    box-shadow: 0 2px 0 #d4aa22;
+    flex-shrink: 0;
   }
-  #qrBox {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    background: #fffaf0;
-    border: 3px solid #ffd84d;
-    border-radius: 18px;
-    padding: 10px;
+  .btn-mini:active { transform: translateY(1px); }
+  .btn-mini.unlock { background: #c8f7d2; color: #165424; box-shadow: 0 2px 0 #4fbf64; }
+  .btn-mini.del { background: #ff9aa8; color: #611523; box-shadow: 0 2px 0 #d95d70; }
+  .state-tag {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 800;
+    padding: 1px 7px;
+    border-radius: 99px;
+    background: #eef6ff;
+    color: #355e8a;
+    border: 1.5px solid #b8d8f8;
+    margin-left: 4px;
   }
-  #qrcode img, #qrcode canvas {
-    border-radius: 10px;
-    display: block;
-    margin: 0 auto;
+  @keyframes urgentPulse {
+    0%, 100% { transform: scale(1); background: #ffe3e8; color: #c9183a; border-color: #ff6b81; }
+    50% { transform: scale(1.08); background: #ff6b81; color: #ffffff; border-color: #c9183a; }
+  }
+  .pill.urgent {
+    animation: urgentPulse 0.65s infinite ease-in-out;
+  }
+  .lb-hidden-notice {
+    text-align: center;
+    color: #8a6ca0;
+    font-size: 13.5px;
+    font-weight: 800;
+    padding: 14px 10px;
+    background: #fff9ec;
+    border-radius: 14px;
+    border: 2px dashed #ffd84d;
   }
   .status-pill {
     display: inline-block;
@@ -564,7 +611,7 @@
 <div id="wrap">
   <canvas id="c" width="900" height="600"></canvas>
 
-  <!-- Floating Host Bar (Only visible after entering Host PIN) -->
+  <!-- Floating Host Bar (Only visible after PIN authentication) -->
   <div id="hostTopBar">
     <button class="host-pill" id="btnOpenHostDash">👑 Bảng Quản Lý (Host)</button>
   </div>
@@ -591,7 +638,7 @@
       <div class="hub-top" style="margin-top:4px">
         <div class="name-box">
           <span>🐱 Tên:</span>
-          <input id="name" maxlength="14" placeholder="Nhập tên của bạn..." autocomplete="off">
+          <input id="name" maxlength="14" placeholder="Nhập tên tại đây..." autocomplete="off">
           <div class="avatar-picker" id="avPicker" title="Chọn màu mèo"></div>
         </div>
         <div class="total-badge">🏆 Tổng điểm: <span id="hubTotal">0</span></div>
@@ -611,7 +658,7 @@
           <div class="gcard" id="card1">
             <canvas id="ico1" width="90" height="80" style="width:72px;height:64px"></canvas>
             <div class="gcard-title">1. Mèo Chạy Đua</div>
-            <div class="gcard-topic">Lesson 5.2</div>
+            <div class="gcard-topic">Grammar</div>
             <div class="gcard-desc">Nhảy qua chướng ngại & nhặt 8 vật phẩm trả lời câu hỏi!</div>
             <div class="gcard-score" id="g1Best">Chưa chơi • 0 ⭐</div>
           </div>
@@ -619,7 +666,7 @@
           <div class="gcard" id="card2">
             <canvas id="ico2" width="90" height="80" style="width:72px;height:64px"></canvas>
             <div class="gcard-title">2. Mèo Câu Cá</div>
-            <div class="gcard-topic">Lesson 5.4B & 5.5</div>
+            <div class="gcard-topic">Order & Vocab</div>
             <div class="gcard-desc">Thả cần câu bắt cá & báu vật để hoàn thành 8 thử thách!</div>
             <div class="gcard-score" id="g2Best">Chưa chơi • 0 ⭐</div>
           </div>
@@ -627,7 +674,7 @@
           <div class="gcard" id="card3">
             <canvas id="ico3" width="90" height="80" style="width:72px;height:64px"></canvas>
             <div class="gcard-title">3. Bếp Mèo Thần Kỳ</div>
-            <div class="gcard-topic">Lesson 5.3 & 5.4A</div>
+            <div class="gcard-topic">Communication & Writing</div>
             <div class="gcard-desc">Chọn đúng món cho khách mèo theo từng lượt gọi món!</div>
             <div class="gcard-score" id="g3Best">Chưa chơi • 0 ⭐</div>
           </div>
@@ -659,12 +706,6 @@
       </div>
 
       <div class="host-grid">
-        <div id="qrBox">
-          <!-- TODO: Tự thêm mã QR của bạn vào đây (VD: <img src="qr.png" alt="QR" style="width:136px;height:136px;border-radius:10px"> hoặc gắn thư viện QR tự chọn) -->
-          <div id="qrcode" style="width:136px;height:136px;display:flex;align-items:center;justify-content:center;border:2px dashed #ffd84d;border-radius:10px;color:#8a6ca0;font-size:12.5px;font-weight:800;text-align:center;padding:8px">Chưa gắn QR<br>(Tự thêm tại đây)</div>
-          <div style="font-size:12px;font-weight:800;margin-top:6px;color:#5a3e6b">📱 Khu vực mã QR</div>
-        </div>
-
         <div style="text-align:left">
           <p style="font-weight:800;color:#5a3e6b;margin-bottom:4px">🔗 Link mời người chơi (chỉ hiện giao diện chơi):</p>
           <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px">
@@ -675,14 +716,13 @@
           <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
             <button class="allow-btn" id="btnAllowStart">✅ ALLOW: Cho phép mọi người bắt đầu!</button>
             <button class="secondary" id="btnLockRoom" style="display:none">⏸️ Khóa phòng (Chờ)</button>
-          </div>
-
-          <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:8px">
+            <button class="secondary" id="btnToggleLeaderboard">🙈 Ẩn BXH khi chơi: TẮT</button>
             <button class="secondary" id="btnToggleSwitchGame">🔒 Nút Đổi Game: ĐANG KHÓA</button>
           </div>
 
           <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">
             <button class="primary" id="btnHostPlayAsPlayer" style="margin-top:0;padding:8px 16px;font-size:14.5px">🎮 Vào giao diện chơi cùng mọi người</button>
+            <button class="secondary" id="btnCleanStalePlayers">🧹 Dọn người chơi treo/offline</button>
             <button class="danger" id="btnResetAllData">🗑️ Reset dữ liệu chơi lại từ đầu</button>
           </div>
         </div>
@@ -877,7 +917,6 @@ import { getFirestore, doc, setDoc, deleteDoc, getDocs, onSnapshot, collection }
   let bgmTimer = null;
   let bgmStep = 0;
 
-  // Cheerful C-major / A-minor kawaii melody & bass notes (Hz)
   const BGM_MELODY = [
     523.25, 659.25, 783.99, 659.25,
     587.33, 698.46, 880.00, 698.46,
@@ -958,86 +997,148 @@ import { getFirestore, doc, setDoc, deleteDoc, getDocs, onSnapshot, collection }
   startBgmLoop();
 
   // ==========================================
-  // 2. UNIT 5 QUESTIONS (NO SPOILERS OR HINTS)
+  // 2. UNIT 5 QUESTIONS (FROM Q.DOCX - ZERO HINTS)
   // ==========================================
-  // GAME 1 (8 Questions): Lesson 5.2 (3 have/has + 3 just/already/yet + 2 extra Unit 5.2)
   const G1_QUESTIONS = [
-    { tag: "Unit 5 • Lesson 5.2", q: "The company ___ launched a new smartphone.", opts: ["has", "have", "having", "are"], ans: 0 },
-    { tag: "Unit 5 • Lesson 5.2", q: "We ___ not tested the product.", opts: ["have", "has", "did", "is"], ans: 0 },
-    { tag: "Unit 5 • Lesson 5.2", q: "My brothers ___ made a robot.", opts: ["have", "has", "does", "was"], ans: 0 },
-    { tag: "Unit 5 • Lesson 5.2", q: "Choose the correct sentence:", opts: ["I've just finished my work.", "I've finished just my work.", "I've finished my work just.", "I just've finished my work."], ans: 0 },
-    { tag: "Unit 5 • Lesson 5.2", q: "Choose the correct sentence:", opts: ["I've already tested the product.", "I've tested the already product.", "I already've tested the product.", "I've tested already the product."], ans: 0 },
-    { tag: "Unit 5 • Lesson 5.2", q: "Choose the correct sentence:", opts: ["Have you finished yet?", "Have yet you finished?", "Yet have you finished?", "Have you yet finished?"], ans: 0 },
-    { tag: "Unit 5 • Lesson 5.2", q: "She ___ not sent the email yet.", opts: ["has", "have", "is", "was"], ans: 0 },
-    { tag: "Unit 5 • Lesson 5.2", q: "They have ___ arrived at the studio.", opts: ["just", "yet", "ever", "never"], ans: 0 }
-  ];
-
-  // GAME 2 (8 Challenges): Lesson 5.5 (2 OSASCOMP) + Lesson 5.4B (3 Benefits) + 3 extra
-  const G2_CHALLENGES = [
     {
-      tag: "Unit 5 • Lesson 5.5",
-      q: "Choose the correct order:",
-      opts: [
-        "Opinion – Size – Age – Shape – Colour – Origin – Material – Purpose",
-        "Size – Opinion – Age – Shape – Colour – Origin – Material – Purpose",
-        "Opinion – Size – Shape – Age – Colour – Material – Origin – Purpose",
-        "Opinion – Age – Size – Shape – Colour – Origin – Material – Purpose"
-      ],
+      tag: "Unit 5 • Grammar",
+      q: "We ______ the quarterly financial report yet, so please give us a couple more hours to finalize the data.",
+      opts: ["haven't finished", "didn't finish", "hasn't finished", "don't finish"],
       ans: 0
     },
     {
-      tag: "Unit 5 • Lesson 5.5",
-      q: "Arrange the words into a phrase:",
-      words: ["A", "stylish", "Italian", "leather", "bag"]
-    },
-    {
-      tag: "Unit 5 • Lesson 5.5",
-      q: "Arrange the words into a phrase:",
-      words: ["A", "beautiful", "small", "black", "bag"]
-    },
-    {
-      tag: "Unit 5 • Lesson 5.4B",
-      q: "The new app allows users ___ their photos easily.",
-      opts: ["to share", "share", "sharing", "shared"],
+      tag: "Unit 5 • Grammar",
+      q: "Sales ______ significantly this quarter, and we still have two weeks left in the period.",
+      opts: ["have increased", "increased", "increase", "are increasing"],
       ans: 0
     },
     {
-      tag: "Unit 5 • Lesson 5.4B",
-      q: "The software lets you ___ files in seconds.",
-      opts: ["edit", "to edit", "editing", "edited"],
+      tag: "Unit 5 • Grammar",
+      q: "Mr. Davis ______ as the CEO of our company from 2018 to 2022 before retiring.",
+      opts: ["worked", "has worked", "has been working", "works"],
       ans: 0
     },
     {
-      tag: "Unit 5 • Lesson 5.4B",
-      q: "The new design makes it easier ___ the box.",
-      opts: ["to open", "open", "opening", "opened"],
+      tag: "Unit 5 • Grammar",
+      q: "Good news! Ms. Clara ______ closed the multi-million dollar deal with our new Japanese client.",
+      opts: ["has already", "did already", "already has", "was already"],
       ans: 0
     },
     {
-      tag: "Unit 5 • Lesson 5.4B",
-      q: "Arrange the words into a sentence:",
-      words: ["It", "means", "that", "you", "can", "save", "time."]
+      tag: "Unit 5 • Grammar",
+      q: "______ you ever ______ in a cross-cultural virtual team before joining this firm?",
+      opts: ["Have / worked", "Did / worked", "Do / work", "Has / worked"],
+      ans: 0
     },
     {
-      tag: "Unit 5 • Lesson 5.5",
-      q: "Arrange the words into a phrase:",
-      words: ["A", "new", "silver", "smartphone"]
+      tag: "Unit 5 • Grammar",
+      q: "Our primary logistics partner ______ reliable service to us for over fifteen years.",
+      opts: ["has provided", "provided", "provides", "is providing"],
+      ans: 0
+    },
+    {
+      tag: "Unit 5 • Grammar",
+      q: "The CFO ______ just signed the acquisition contract, so the entire department is celebrating.",
+      opts: ["has", "did", "is", "was"],
+      ans: 0
+    },
+    {
+      tag: "Unit 5 • Grammar",
+      q: "Yesterday afternoon, the IT department ______ the entire server system without prior notice.",
+      opts: ["upgraded", "has upgraded", "upgrades", "has been upgrading"],
+      ans: 0
     }
   ];
 
-  // GAME 3 (8 Orders): Lesson 5.3 (2 Open/Closed + 3 Functional Language) + Lesson 5.4A (3 Features)
-  const G3_ORDERS = [
-    { prompt: "Which one is an OPEN question?", ans: "What do you think?", distractors: ["Can we change colour?", "Is it ready?", "Do you like it?"] },
-    { prompt: "Which one is a CLOSED question?", ans: "Can we change the colour?", distractors: ["Why do you like it?", "How does it work?", "Tell us about it."] },
-    { prompt: "\"What do you think?\"", ans: "Encouraging someone to speak", distractors: ["Asking for confirmation", "Asking for information", "Saying goodbye"] },
-    { prompt: "\"Is it possible to change the packaging design?\"", ans: "Asking for confirmation", distractors: ["Encouraging someone to speak", "Asking for information", "Refusing politely"] },
-    { prompt: "\"How long will it take?\"", ans: "Asking for information", distractors: ["Encouraging someone to speak", "Asking for confirmation", "Thanking someone"] },
-    { prompt: "It ___ in three colours: red, blue and green.", ans: "comes", distractors: ["weighs", "measures", "made of"] },
-    { prompt: "The bag ___ 2 kg.", ans: "weighs", distractors: ["comes in", "used for", "designed for"] },
-    { prompt: "It ___ 30 cm x 20 cm.", ans: "measures", distractors: ["comes with", "made of", "lets"] }
+  const G2_CHALLENGES = [
+    {
+      tag: "Unit 5 • Adjective Order",
+      q: "Put the adjectives in the correct order:",
+      words: ["a", "stylish", "black", "Italian", "leather", "handbag"]
+    },
+    {
+      tag: "Unit 5 • Adjective Order",
+      q: "Put the adjectives in the correct order:",
+      words: ["a", "big", "round", "wooden", "dining", "table"]
+    },
+    {
+      tag: "Unit 5 • Adjective Order",
+      q: "Put the adjectives in the correct order:",
+      words: ["a", "cute", "tiny", "white", "puppy"]
+    },
+    {
+      tag: "Unit 5 • Adjective Order",
+      q: "Put the adjectives in the correct order:",
+      words: ["a", "lovely", "old", "French", "brick", "house"]
+    },
+    {
+      tag: "Unit 5 • Adjective Order",
+      q: "Put the adjectives in the correct order:",
+      words: ["comfortable", "new", "blue", "running", "shoes"]
+    },
+    {
+      tag: "Unit 5 • Vocabulary",
+      q: "Using the most modern ideas, equipment and methods (synonym: enhanced, developed):",
+      opts: ["advanced", "classic", "dependable", "unique"],
+      ans: 0
+    },
+    {
+      tag: "Unit 5 • Vocabulary",
+      q: "Easy to use or operate (synonym: intuitive, accessible):",
+      opts: ["user-friendly", "top-of-the-range", "well-designed", "innovative"],
+      ans: 0
+    },
+    {
+      tag: "Unit 5 • Grammar",
+      q: "How long ______ in your current managerial role at the regional headquarters?",
+      opts: ["have you been", "do you stay", "did you stay", "are you"],
+      ans: 0
+    }
   ];
 
-  // Slightly longer timer for word arrangement or long sentences (not excessive)
+  const G3_ORDERS = [
+    {
+      prompt: '"Tell us about your meeting with Mateo."',
+      ans: "Encouraging someone to speak",
+      distractors: ["Asking for confirmation", "Asking for information", "Giving bad points"]
+    },
+    {
+      prompt: '"Can we change the colour?"',
+      ans: "Asking for confirmation",
+      distractors: ["Encouraging someone to speak", "Asking for information", "Introduction"]
+    },
+    {
+      prompt: '"Have you ever met him?"',
+      ans: "Asking for confirmation",
+      distractors: ["Encouraging someone to speak", "Asking for information", "Good points"]
+    },
+    {
+      prompt: '"Why did they spend so much time on this?"',
+      ans: "Asking for information",
+      distractors: ["Encouraging someone to speak", "Asking for confirmation", "Bad points"]
+    },
+    {
+      prompt: '"What does Mateo want us to change, exactly?"',
+      ans: "Asking for information",
+      distractors: ["Encouraging someone to speak", "Asking for confirmation", "Introduction"]
+    },
+    {
+      prompt: '"The adverts said it performed as well as more expensive ones."',
+      ans: "Introduction",
+      distractors: ["Good points", "Bad points", "Asking for confirmation"]
+    },
+    {
+      prompt: '"The packaging also included a screen protector and cover."',
+      ans: "Good points",
+      distractors: ["Introduction", "Bad points", "Asking for information"]
+    },
+    {
+      prompt: '"The main problem is the new fingerprint ID system."',
+      ans: "Bad points",
+      distractors: ["Introduction", "Good points", "Encouraging someone to speak"]
+    }
+  ];
+
   function getQuestionDuration(qObj) {
     if (qObj.words) {
       return qObj.words.length >= 6 ? 25 : 22;
@@ -1486,7 +1587,17 @@ import { getFirestore, doc, setDoc, deleteDoc, getDocs, onSnapshot, collection }
   let myPlayerId = localStorage.getItem('hm_uid') || ('cat_' + Math.random().toString(36).slice(2, 10) + Date.now().toString(36));
   localStorage.setItem('hm_uid', myPlayerId);
 
-  let myName = localStorage.getItem('hm_name') || '';
+  const DEFAULT_CAT_NAMES = [
+    'Mèo Kem', 'Mèo Bơ', 'Mèo Mochi', 'Mèo Bông', 'Mèo Sữa',
+    'Mèo Dâu', 'Mèo Mít', 'Mèo Xoài', 'Mèo Nấm', 'Mèo Gạo'
+  ];
+  function generateDefaultCatName() {
+    const suffix = String((Math.floor(Math.random() * 89) + 10));
+    const base = DEFAULT_CAT_NAMES[(Math.floor(Math.random() * DEFAULT_CAT_NAMES.length)) % DEFAULT_CAT_NAMES.length];
+    return `${base} ${suffix}`.slice(0, 14);
+  }
+
+  let myName = (localStorage.getItem('hm_name') || '').trim();
   let selectedPalIdx = Number(localStorage.getItem('hm_pal') || 0) % PALS.length;
   let myScores = { g1: 0, g2: 0, g3: 0 };
   let myTimes = { g1: 0, g2: 0, g3: 0 };
@@ -1495,14 +1606,15 @@ import { getFirestore, doc, setDoc, deleteDoc, getDocs, onSnapshot, collection }
   let gameElapsedSec = 0;
   let gameTimerRunning = false;
 
-  // Strict PIN authentication: never auto-enable Host via URL or localStorage
   let isHost = false;
 
   let roomState = {
     started: false,
     allowSwitch: false,
+    hideLeaderboard: false,
     epoch: 1
   };
+  let myActivityText = 'Đang ở sảnh';
   let localEpoch = 1;
   let allPlayersMap = {};
   let db = null, auth = null, fbReady = false;
@@ -1580,17 +1692,13 @@ import { getFirestore, doc, setDoc, deleteDoc, getDocs, onSnapshot, collection }
     return u.toString();
   }
 
-  // Phần QR để trống cho bạn tự thêm vào (ảnh QR tĩnh hoặc code tạo QR tùy chọn)
-  function generateQRCode() {
-    const inviteUrl = getCleanPlayerInviteUrl();
-    $('shareUrlInput').value = inviteUrl;
-    // Tự thêm mã QR của bạn tại đây nếu muốn tự động tạo theo link mời
+  function syncInviteLink() {
+    $('shareUrlInput').value = getCleanPlayerInviteUrl();
   }
 
   function applyRoomStateUI() {
     $('hostTopBar').classList.toggle('show', isHost);
 
-    // Switch game button state controlled by Host
     const btnHome = $('btnHome');
     if (roomState.allowSwitch) {
       btnHome.classList.remove('locked');
@@ -1621,6 +1729,17 @@ import { getFirestore, doc, setDoc, deleteDoc, getDocs, onSnapshot, collection }
       btnSwitch.style.background = '#ffd84d';
     }
 
+    const btnLbToggle = $('btnToggleLeaderboard');
+    if (btnLbToggle) {
+      if (roomState.hideLeaderboard) {
+        btnLbToggle.textContent = '🙈 Ẩn BXH khi chơi: BẬT';
+        btnLbToggle.style.background = '#ffd0e1';
+      } else {
+        btnLbToggle.textContent = '🙈 Ẩn BXH khi chơi: TẮT';
+        btnLbToggle.style.background = '#ffd84d';
+      }
+    }
+
     if (roomState.started) {
       $('playerWaitArea').style.display = 'none';
       $('playerGamesArea').style.display = 'block';
@@ -1645,22 +1764,35 @@ import { getFirestore, doc, setDoc, deleteDoc, getDocs, onSnapshot, collection }
         const t2 = Number(p.t2) || 0;
         const t3 = Number(p.t3) || 0;
         const totalTime = t1 + t2 + t3;
+        const doneCount = (p.played1 ? 1 : 0) + (p.played2 ? 1 : 0) + (p.played3 ? 1 : 0);
+        const rawAct = String(p.activity || '');
+        const actLabel = rawAct || (doneCount >= 3 ? 'Xong 3/3 game' : doneCount > 0 ? `Xong ${doneCount}/3 game` : 'Ở sảnh');
         return {
           id,
+          rawName: String(p.name || 'Mèo Con'),
           name: String(p.name || 'Mèo Con'),
           pal: Number(p.pal) || 0,
           g1, g2, g3,
           t1, t2, t3,
           total: g1 + g2 + g3,
           totalTime,
+          activity: actLabel,
+          updatedAt: Number(p.updatedAt) || 0,
           me: id === myPlayerId
         };
       });
 
     if (!list.some(x => x.id === myPlayerId)) {
+      const displayName = myName.trim() || generateDefaultCatName();
+      if (!myName.trim()) {
+        myName = displayName;
+        localStorage.setItem('hm_name', myName);
+      }
+      const doneCntMe = (playedGames.g1 ? 1 : 0) + (playedGames.g2 ? 1 : 0) + (playedGames.g3 ? 1 : 0);
       list.push({
         id: myPlayerId,
-        name: (myName || 'Bạn Mèo') + ' (Bạn)',
+        rawName: displayName,
+        name: displayName + ' (Bạn)',
         pal: selectedPalIdx,
         g1: myScores.g1,
         g2: myScores.g2,
@@ -1670,11 +1802,28 @@ import { getFirestore, doc, setDoc, deleteDoc, getDocs, onSnapshot, collection }
         t3: myTimes.g3,
         total: myScores.g1 + myScores.g2 + myScores.g3,
         totalTime: myTimes.g1 + myTimes.g2 + myTimes.g3,
+        activity: myActivityText || (doneCntMe >= 3 ? 'Xong 3/3 game' : 'Ở sảnh'),
+        updatedAt: Date.now(),
         me: true
       });
     } else {
-      list.forEach(x => { if (x.me) x.name = x.name + ' (Bạn)'; });
+      list.forEach(x => { if (x.me) x.name = x.rawName + ' (Bạn)'; });
     }
+
+    const nameCounts = {};
+    list.forEach(x => {
+      const k = x.rawName.toLowerCase();
+      nameCounts[k] = (nameCounts[k] || 0) + 1;
+    });
+    const seenIdx = {};
+    list.forEach(x => {
+      const k = x.rawName.toLowerCase();
+      if (nameCounts[k] > 1) {
+        seenIdx[k] = (seenIdx[k] || 0) + 1;
+        const suffix = ` #${seenIdx[k]}`;
+        x.name = x.me ? `${x.rawName}${suffix} (Bạn)` : `${x.rawName}${suffix}`;
+      }
+    });
 
     return list.sort((a, b) => {
       if (b.total !== a.total) return b.total - a.total;
@@ -1696,6 +1845,12 @@ import { getFirestore, doc, setDoc, deleteDoc, getDocs, onSnapshot, collection }
       const box = $(elId);
       if (!box) return;
       box.innerHTML = '';
+
+      if (elId !== 'hostLb' && roomState.hideLeaderboard && !isHost) {
+        box.innerHTML = '<div class="lb-hidden-notice">🙈 Quản lý đang tạm ẩn bảng xếp hạng để giữ bí mật kết quả!</div>';
+        return;
+      }
+
       if (ranked.length === 0) {
         box.innerHTML = '<div style="text-align:center;color:#8a6ca0;font-size:13px;padding:10px">Chưa có người chơi nào...</div>';
         return;
@@ -1705,19 +1860,42 @@ import { getFirestore, doc, setDoc, deleteDoc, getDocs, onSnapshot, collection }
         row.className = 'row' + (r.me ? ' me' : '');
         const medal = idx === 0 ? '🥇' : idx === 1 ? '🥈' : idx === 2 ? '🥉' : `${idx + 1}.`;
         const palObj = PALS[r.pal % PALS.length] || PALS[0];
+        const isHostRow = (elId === 'hostLb' && isHost);
+        const showKick = (isHostRow && !r.me);
+
         row.innerHTML = `
           <div style="display:flex;align-items:center;gap:8px;min-width:0;flex:1">
             <span style="display:inline-block;width:14px;height:14px;border-radius:50%;background:${palObj.b};border:2px solid #8c6b5c;flex-shrink:0"></span>
             <div style="min-width:0;flex:1">
-              <div style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${medal} ${r.name}</div>
+              <div style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${medal} ${r.name} <span class="state-tag">${r.activity}</span></div>
               <div class="row-sub">🏃 ${r.g1} • 🎣 ${r.g2} • 🍲 ${r.g3} • ⏱️ ${formatDuration(r.totalTime)}</div>
             </div>
           </div>
-          <div style="text-align:right;white-space:nowrap">
-            <div style="font-size:16px;color:#ff4f93">⭐ ${r.total}</div>
-            <div class="row-sub">⏱️ ${formatDuration(r.totalTime)}</div>
+          <div style="display:flex;align-items:center;gap:4px;white-space:nowrap">
+            <div style="text-align:right">
+              <div style="font-size:16px;color:#ff4f93">⭐ ${r.total}</div>
+              <div class="row-sub">⏱️ ${formatDuration(r.totalTime)}</div>
+            </div>
+            ${isHostRow ? `
+              <button class="btn-mini" data-act="rename" title="Đổi tên người chơi">✏️ Tên</button>
+              <button class="btn-mini unlock" data-act="unlock" title="Mở lại lượt chơi cho người này">🔓 Mở lượt</button>
+            ` : ''}
+            ${showKick ? `<button class="btn-kick" data-kick-id="${r.id}" title="Kick tạm thời người chơi này">🚫 Kick</button>` : ''}
           </div>
         `;
+
+        if (isHostRow) {
+          const btnRen = row.querySelector('[data-act="rename"]');
+          const btnUnl = row.querySelector('[data-act="unlock"]');
+          if (btnRen) btnRen.onclick = () => hostRenamePlayer(r.id, r.rawName);
+          if (btnUnl) btnUnl.onclick = () => hostUnlockPlayerGames(r.id, r.rawName);
+        }
+        if (showKick) {
+          const kickBtn = row.querySelector('.btn-kick');
+          if (kickBtn) {
+            kickBtn.onclick = () => kickPlayerByHost(r.id, r.rawName);
+          }
+        }
         box.appendChild(row);
       });
     });
@@ -1732,7 +1910,20 @@ import { getFirestore, doc, setDoc, deleteDoc, getDocs, onSnapshot, collection }
   }
 
   async function pushPlayerState() {
-    const cleanName = (myName.trim() || 'Mèo ' + myPlayerId.slice(-3).toUpperCase()).slice(0, 14);
+    let trimmed = myName.trim().slice(0, 14);
+    if (!trimmed) {
+      trimmed = generateDefaultCatName();
+      myName = trimmed;
+      localStorage.setItem('hm_name', myName);
+    }
+    const cleanName = trimmed;
+    const doneCnt = (playedGames.g1 ? 1 : 0) + (playedGames.g2 ? 1 : 0) + (playedGames.g3 ? 1 : 0);
+    const curActivity = activeGame === 1 ? 'Đang chạy đua 🏃'
+      : activeGame === 2 ? 'Đang câu cá 🎣'
+      : activeGame === 3 ? 'Đang nấu bếp 🍲'
+      : (doneCnt >= 3 ? 'Xong 3/3 game' : doneCnt > 0 ? `Xong ${doneCnt}/3 game` : 'Ở sảnh');
+    myActivityText = curActivity;
+
     allPlayersMap[myPlayerId] = {
       name: cleanName,
       pal: selectedPalIdx,
@@ -1745,6 +1936,7 @@ import { getFirestore, doc, setDoc, deleteDoc, getDocs, onSnapshot, collection }
       played1: playedGames.g1,
       played2: playedGames.g2,
       played3: playedGames.g3,
+      activity: curActivity,
       epoch: roomState.epoch,
       updatedAt: Date.now()
     };
@@ -1771,7 +1963,10 @@ import { getFirestore, doc, setDoc, deleteDoc, getDocs, onSnapshot, collection }
     myScores = { g1: 0, g2: 0, g3: 0 };
     myTimes = { g1: 0, g2: 0, g3: 0 };
     playedGames = { g1: false, g2: false, g3: false };
+    myName = '';
+    if ($('name')) $('name').value = '';
     try {
+      localStorage.removeItem('hm_name');
       const keysToRemove = [];
       for (let i = 0; i < localStorage.length; i++) {
         const k = localStorage.key(i);
@@ -1781,6 +1976,143 @@ import { getFirestore, doc, setDoc, deleteDoc, getDocs, onSnapshot, collection }
       }
       keysToRemove.forEach(k => localStorage.removeItem(k));
     } catch (e) {}
+  }
+
+  let kickedTempBlock = false;
+  let lastKickedAt = 0;
+
+  async function kickPlayerByHost(targetId, targetName) {
+    if (!isHost) {
+      showToast('🔒 Chỉ Quản lý (Host) mới có quyền kick người chơi!');
+      return;
+    }
+    if (!targetId || targetId === myPlayerId) return;
+
+    delete allPlayersMap[targetId];
+    renderAllLeaderboards();
+
+    if (fbReady && db) {
+      try {
+        await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'hm_players', targetId));
+        const kickedMap = Object.assign({}, roomState.kicked || {});
+        kickedMap[targetId] = Date.now();
+        await pushRoomState({ kicked: kickedMap });
+      } catch (e) {}
+    }
+    showToast(`🚫 Đã kick tạm thời ${targetName} khỏi phòng!`);
+  }
+
+  function handleSelfKicked(kickTs) {
+    if (kickedTempBlock && kickTs === lastKickedAt) return;
+    kickedTempBlock = true;
+    lastKickedAt = kickTs || Date.now();
+
+    gameTimerRunning = false;
+    qActive = false;
+    activeGame = 0;
+
+    myScores = { g1: 0, g2: 0, g3: 0 };
+    myTimes = { g1: 0, g2: 0, g3: 0 };
+    playedGames = { g1: false, g2: false, g3: false };
+    savePlayedStateForEpoch(roomState.epoch);
+    delete allPlayersMap[myPlayerId];
+
+    $('qov').classList.remove('show');
+    $('guideOv').classList.remove('show');
+    $('endOv').classList.remove('show');
+    $('hud').classList.remove('show');
+    $('hostOv').classList.remove('show');
+    $('hubOv').classList.add('show');
+
+    $('playerWaitArea').style.display = 'block';
+    $('playerGamesArea').style.display = 'none';
+    $('playerWaitArea').innerHTML = `
+      <div class="pulse-paw">🚫🐱</div>
+      <h2 style="margin:4px 0;color:#d95d70;font-size:21px">Bạn đã bị Quản lý mời ra khỏi phòng tạm thời!</h2>
+      <p style="font-weight:700;color:#7a5c8c">Bạn vẫn có thể dùng lại tên cũ để vào lại phòng bất cứ lúc nào.</p>
+    `;
+    renderAllLeaderboards();
+    showToast('🚫 Bạn đã bị Quản lý kick tạm thời khỏi phòng!');
+  }
+
+  function rejoinFromTempKick() {
+    if (!kickedTempBlock) return;
+    kickedTempBlock = false;
+    $('playerWaitArea').innerHTML = `
+      <div class="pulse-paw">🐾🐱⏳</div>
+      <h2 style="margin:4px 0;color:#ff5d98;font-size:21px">Đang chờ Quản lý Hachimee Manbo bấm Bắt đầu...</h2>
+      <p style="font-weight:700;color:#7a5c8c">Bạn đã vào phòng thành công! Hãy đặt tên & chọn màu mèo yêu thích bên trên nhé, trò chơi sẽ tự động mở ngay khi Quản lý cho phép 💖</p>
+    `;
+    applyRoomStateUI();
+  }
+
+  async function hostRenamePlayer(targetId, oldName) {
+    if (!isHost || !allPlayersMap[targetId]) return;
+    const nextName = prompt('Nhập tên mới cho người chơi:', oldName);
+    if (!nextName) return;
+    const trimmed = nextName.trim().slice(0, 14);
+    if (!trimmed) return;
+    allPlayersMap[targetId].name = trimmed;
+    allPlayersMap[targetId].updatedAt = Date.now();
+    if (targetId === myPlayerId) {
+      myName = trimmed;
+      if ($('name')) $('name').value = trimmed;
+      localStorage.setItem('hm_name', trimmed);
+    }
+    renderAllLeaderboards();
+    if (fbReady && db) {
+      try {
+        await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'hm_players', targetId), allPlayersMap[targetId], { merge: true });
+      } catch (e) {}
+    }
+    showToast(`✏️ Đã đổi tên thành "${trimmed}"`);
+  }
+
+  async function hostUnlockPlayerGames(targetId, targetName) {
+    if (!isHost || !allPlayersMap[targetId]) return;
+    const patch = {
+      played1: false,
+      played2: false,
+      played3: false,
+      g1: 0, g2: 0, g3: 0,
+      t1: 0, t2: 0, t3: 0,
+      activity: 'Đã mở lại lượt',
+      updatedAt: Date.now()
+    };
+    Object.assign(allPlayersMap[targetId], patch);
+    if (targetId === myPlayerId) {
+      playedGames = { g1: false, g2: false, g3: false };
+      myScores = { g1: 0, g2: 0, g3: 0 };
+      myTimes = { g1: 0, g2: 0, g3: 0 };
+      savePlayedStateForEpoch(roomState.epoch);
+    }
+    renderAllLeaderboards();
+    if (fbReady && db) {
+      try {
+        await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'hm_players', targetId), patch, { merge: true });
+      } catch (e) {}
+    }
+    showToast(`🔓 Đã mở lại lượt chơi cho ${targetName}!`);
+  }
+
+  async function cleanStalePlayers() {
+    if (!isHost) return;
+    const now = Date.now();
+    const staleCutoff = 10 * 60 * 1000;
+    let removed = 0;
+    for (const [id, p] of Object.entries(allPlayersMap)) {
+      if (id === myPlayerId) continue;
+      const last = Number(p.updatedAt) || 0;
+      if (now - last > staleCutoff) {
+        delete allPlayersMap[id];
+        removed++;
+        if (fbReady && db) {
+          try { await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'hm_players', id)); } catch (e) {}
+        }
+      }
+    }
+    renderAllLeaderboards();
+    showToast(removed > 0 ? `🧹 Đã dọn ${removed} người chơi không hoạt động >10 phút!` : '✨ Không có người chơi nào treo quá 10 phút.');
   }
 
   async function resetAllRoomData() {
@@ -1795,7 +2127,8 @@ import { getFirestore, doc, setDoc, deleteDoc, getDocs, onSnapshot, collection }
       started: false,
       allowSwitch: false,
       epoch: nextEpoch,
-      resetAt: nowEpoch
+      resetAt: nowEpoch,
+      kicked: {}
     });
     savePlayedStateForEpoch(nextEpoch);
 
@@ -1810,11 +2143,10 @@ import { getFirestore, doc, setDoc, deleteDoc, getDocs, onSnapshot, collection }
       } catch (e) {}
     }
 
-    await pushRoomState({ started: false, allowSwitch: false, epoch: nextEpoch, resetAt: nowEpoch });
-    await pushPlayerState();
+    await pushRoomState({ started: false, allowSwitch: false, epoch: nextEpoch, resetAt: nowEpoch, kicked: {} });
     applyRoomStateUI();
     renderAllLeaderboards();
-    showToast('✨ Đã reset vĩnh viễn toàn bộ dữ liệu người chơi!');
+    showToast('✨ Đã reset vĩnh viễn toàn bộ dữ liệu & tên người chơi!');
   }
 
   const DEFAULT_FIREBASE_CONFIG = {
@@ -1848,21 +2180,35 @@ import { getFirestore, doc, setDoc, deleteDoc, getDocs, onSnapshot, collection }
         if (snap.exists()) {
           const data = snap.data();
           const newEpoch = Number(data.epoch) || 1;
-          const epochChanged = newEpoch !== localEpoch;
+          const newResetAt = Number(data.resetAt) || 0;
+          const prevResetAt = Number(roomState.resetAt) || 0;
+          const epochChanged = newEpoch !== localEpoch || (newResetAt > 0 && newResetAt !== prevResetAt);
           if (epochChanged) {
             purgeAllLocalGameProgress();
             localEpoch = newEpoch;
             savePlayedStateForEpoch(newEpoch);
             loadPlayedStateForEpoch(newEpoch);
           }
+          const kickedMap = data.kicked || {};
           roomState = {
             started: !!data.started,
             allowSwitch: !!data.allowSwitch,
+            hideLeaderboard: !!data.hideLeaderboard,
             epoch: newEpoch,
-            resetAt: Number(data.resetAt) || 0
+            resetAt: newResetAt,
+            kicked: kickedMap
           };
+          const myKickTs = Number(kickedMap[myPlayerId] || 0);
+          if (myKickTs > 0 && !isHost && myKickTs > lastKickedAt) {
+            handleSelfKicked(myKickTs);
+            return;
+          }
           applyRoomStateUI();
-          pushPlayerState();
+          if (!kickedTempBlock && !epochChanged && (myName.trim() || $('name').value.trim())) {
+            pushPlayerState();
+          } else {
+            renderAllLeaderboards();
+          }
         }
       }, (err) => console.warn(err));
 
@@ -1879,9 +2225,15 @@ import { getFirestore, doc, setDoc, deleteDoc, getDocs, onSnapshot, collection }
         allPlayersMap = map;
         if (map[myPlayerId] && (map[myPlayerId].epoch || 1) === roomState.epoch) {
           const meData = map[myPlayerId];
-          if (meData.played1) { playedGames.g1 = true; myScores.g1 = Number(meData.g1) || myScores.g1; }
-          if (meData.played2) { playedGames.g2 = true; myScores.g2 = Number(meData.g2) || myScores.g2; }
-          if (meData.played3) { playedGames.g3 = true; myScores.g3 = Number(meData.g3) || myScores.g3; }
+          if (meData.activity === 'Đã mở lại lượt' && !meData.played1 && !meData.played2 && !meData.played3) {
+            playedGames = { g1: false, g2: false, g3: false };
+            myScores = { g1: 0, g2: 0, g3: 0 };
+            myTimes = { g1: 0, g2: 0, g3: 0 };
+          } else {
+            if (meData.played1) { playedGames.g1 = true; myScores.g1 = Number(meData.g1) || myScores.g1; }
+            if (meData.played2) { playedGames.g2 = true; myScores.g2 = Number(meData.g2) || myScores.g2; }
+            if (meData.played3) { playedGames.g3 = true; myScores.g3 = Number(meData.g3) || myScores.g3; }
+          }
           savePlayedStateForEpoch(roomState.epoch);
         }
         renderAllLeaderboards();
@@ -2434,7 +2786,7 @@ import { getFirestore, doc, setDoc, deleteDoc, getDocs, onSnapshot, collection }
     }
   };
 
-  // --- GAME 3: BẾP MÈO THẦN KỲ (Green on correct box, Red on wrong + Green on right box) ---
+  // --- GAME 3: BẾP MÈO THẦN KỲ ---
   const G3 = {
     GOAL: 8,
     served: 0,
@@ -2459,7 +2811,12 @@ import { getFirestore, doc, setDoc, deleteDoc, getDocs, onSnapshot, collection }
     syncHud() {
       const c = $('cnt'); if (c) c.textContent = this.served;
       $('sc').textContent = sessionScore;
-      $('tm').textContent = Math.max(0, Math.ceil(this.customerPatience));
+      const rem = Math.max(0, Math.ceil(this.customerPatience));
+      $('tm').textContent = rem;
+      const extraPill = $('hudExtra');
+      if (extraPill) {
+        extraPill.classList.toggle('urgent', !this.lockInput && rem > 0 && rem <= 5);
+      }
     },
     nextCustomer() {
       if (this.served >= this.GOAL) {
@@ -2743,6 +3100,7 @@ import { getFirestore, doc, setDoc, deleteDoc, getDocs, onSnapshot, collection }
 
     gameElapsedSec = 0;
     gameTimerRunning = true;
+    pushPlayerState();
     if (num === 1) G1.init();
     else if (num === 2) G2.init();
     else if (num === 3) G3.init();
@@ -2784,6 +3142,7 @@ import { getFirestore, doc, setDoc, deleteDoc, getDocs, onSnapshot, collection }
     $('hud').classList.remove('show');
     $('hostOv').classList.remove('show');
     applyRoomStateUI();
+    pushPlayerState();
     renderAllLeaderboards();
     $('hubOv').classList.add('show');
   }
@@ -2800,16 +3159,39 @@ import { getFirestore, doc, setDoc, deleteDoc, getDocs, onSnapshot, collection }
     $('endOv').classList.remove('show');
     $('hud').classList.remove('show');
     activeGame = 0;
-    generateQRCode();
+    syncInviteLink();
     applyRoomStateUI();
     renderAllLeaderboards();
     $('hostOv').classList.add('show');
   }
 
   $('name').addEventListener('input', () => {
-    myName = $('name').value.trim().slice(0, 14);
-    localStorage.setItem('hm_name', myName);
-    pushPlayerState();
+    if (kickedTempBlock) {
+      rejoinFromTempKick();
+    }
+    const rawVal = $('name').value.slice(0, 14);
+    myName = rawVal.trim();
+    if (myName) {
+      localStorage.setItem('hm_name', myName);
+    }
+    if (!kickedTempBlock) pushPlayerState();
+  });
+
+  $('name').addEventListener('blur', () => {
+    if (!$('name').value.trim()) {
+      myName = '';
+      localStorage.removeItem('hm_name');
+      if (!kickedTempBlock) pushPlayerState();
+    }
+  });
+
+  $('name').addEventListener('focus', () => {
+    if (kickedTempBlock && $('name').value.trim()) {
+      rejoinFromTempKick();
+      myName = $('name').value.trim().slice(0, 14);
+      localStorage.setItem('hm_name', myName);
+      pushPlayerState();
+    }
   });
 
   $('card1').onclick = () => openPreGameGuide(1);
@@ -2871,6 +3253,14 @@ import { getFirestore, doc, setDoc, deleteDoc, getDocs, onSnapshot, collection }
     await pushRoomState({ allowSwitch: nextVal });
     showToast(nextVal ? '🔓 Đã BẬT cho phép đổi game!' : '🔒 Đã KHÓA nút đổi game!');
   };
+
+  $('btnToggleLeaderboard').onclick = async () => {
+    const nextVal = !roomState.hideLeaderboard;
+    await pushRoomState({ hideLeaderboard: nextVal });
+    showToast(nextVal ? '🙈 Đã bật ẩn bảng xếp hạng khi chơi!' : '👁️ Đã hiện lại bảng xếp hạng!');
+  };
+
+  $('btnCleanStalePlayers').onclick = cleanStalePlayers;
 
   let resetConfirmArm = false;
   $('btnResetAllData').onclick = async () => {
@@ -2995,6 +3385,7 @@ import { getFirestore, doc, setDoc, deleteDoc, getDocs, onSnapshot, collection }
   initAvatarPicker();
   drawHubArt();
   applyRoomStateUI();
+  pushPlayerState();
   renderAllLeaderboards();
 
   initFirebase();
